@@ -1,9 +1,16 @@
+import Image from "next/image";
+import { Faqs, button, card, h2, wrap } from "@/components/PageParts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import NextIntake from "@/components/NextIntake";
 import { campus, online } from "./courses";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  title: "Computer College in Kikuyu & Online Tech Courses in Kenya",
+  description: "Morgan Technical Training: software engineering, data science and cyber security courses online, plus computer packages, graphic design, CAD and SPSS in Kikuyu.",
+  keywords: ["computer college in Kikuyu", "tech courses in Kenya", "online coding classes Kenya", "software engineering course", "data science course", "cyber security course", "computer packages in Kikuyu", "graphic design course", "AutoCAD training", "SPSS training", "Morgan Technical Training"],
+  alternates: { canonical: "/" },
+};
 
 const site = "https://morgantechnicaltraining.co.ke";
 
@@ -51,82 +58,91 @@ const schema = {
   ],
 };
 
-const wrap = "mx-auto max-w-6xl px-4 py-16";
-const h2 = "text-3xl font-black";
-const gold = "inline-block rounded-sm bg-gold px-6 py-3 font-bold text-black";
-
 export default function Home() {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <section className="bg-black text-white">
-        <div className={`${wrap} md:py-28`}>
-          <h1 className="max-w-3xl text-4xl font-black md:text-6xl">Tech courses in Kenya that start from zero</h1>
-          <p className="mt-6 max-w-2xl text-lg">Study software engineering, data science or cyber security online in 2 months, or join practical computer, design and CAD classes in Kikuyu.</p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/apply/" className={gold}>Apply now</Link>
-            <a href="https://wa.me/254726152560" className="rounded-sm border border-gold px-6 py-3 font-bold">Ask on WhatsApp</a>
+      <section className="relative isolate flex min-h-[80svh] items-center overflow-hidden bg-black text-white">
+        <Image src="/images/design-class-kikuyu.jpeg" alt="Students training in person on laptops at Morgan Technical Training, Kikuyu" fill priority sizes="100vw" className="zoom -z-20 object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/80 to-black/30" />
+        <div className="rise mx-auto w-full max-w-6xl px-4 pb-32 pt-20">
+          <h1 className="max-w-4xl text-5xl font-black leading-tight md:text-7xl">Your future in tech <span className="block text-gold">starts here</span></h1>
+          <p className="mt-6 max-w-xl text-lg md:text-xl">Computer and tech courses taught live online across Kenya, and in person at our Kikuyu Town campus.</p>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <Link href="/apply/" className={button}>Apply now</Link>
+            <a href="#courses" className="rounded-full border-2 border-white px-6 py-3 font-bold transition-colors hover:bg-white hover:text-black">Explore courses</a>
           </div>
-          <p className="mt-6 text-gold">Next online intake: <NextIntake /></p>
+          <p className="mt-8 inline-block border-l-4 border-gold pl-4">Next online intake<br /><span className="text-xl font-black text-gold"><NextIntake /></span></p>
         </div>
       </section>
 
-      <section className={wrap}>
-        <h2 className={h2}>Online courses</h2>
-        <p className="mt-3 max-w-2xl">Live, fully remote introductory classes. Each takes 2 months and costs KES 36,000, in two installments of KES 18,000.</p>
-        <div className="mt-8 grid gap-8 md:grid-cols-3">
-          {online.map((c) => (
-            <article key={c.name} className="border-t-4 border-gold pt-4">
-              <h3 className="text-xl font-bold">{c.name} course</h3>
-              <p className="my-3">{c.text}</p>
-              <Link href={c.href} className="font-bold underline decoration-gold decoration-2">View the {c.name} course</Link>
-            </article>
+      <div className="relative z-10 mx-auto -mt-20 grid max-w-6xl gap-4 px-4 md:grid-cols-3">
+        {[["Study online", "Software engineering, data science and cyber security.", "#courses"], ["Train in person", "Computer packages, design, CAD and SPSS in Kikuyu.", "#in-person"], ["Learn languages", "Our Department of Linguistics.", "/linguistics/"]].map(([t, d, href]) => (
+          <Link key={t} href={href} className="group rounded-2xl border-t-8 border-gold bg-white p-6 text-black shadow-2xl transition hover:-translate-y-2 hover:bg-gold motion-reduce:transform-none">
+            <span className="flex justify-between text-2xl font-black">{t}<span aria-hidden className="transition group-hover:translate-x-2">→</span></span>
+            <span className="mt-2 block">{d}</span>
+          </Link>
+        ))}
+      </div>
+
+      <section id="courses" className={`${wrap} scroll-mt-28`}>
+        <h2 className={h2}>Online tech courses in Kenya</h2>
+        <p className="mt-3 max-w-2xl">Live, tutor-led classes over 2 months. KES 36,000 each, in two installments of KES 18,000.</p>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {online.map((c, i) => (
+            <Link key={c.name} href={c.href} className="reveal group flex min-h-80 flex-col rounded-3xl border border-gold/40 bg-black p-8 text-white transition-shadow hover:shadow-[0_0_40px_rgba(207,154,52,0.55)]">
+              <span aria-hidden className="text-6xl font-black text-gold">0{i + 1}</span>
+              <h3 className="mt-6 text-2xl font-black">{c.name} course</h3>
+              <p className="my-4">{c.text}</p>
+              <span className="mt-auto font-bold text-gold">View course <span aria-hidden className="inline-block transition group-hover:translate-x-2">→</span></span>
+            </Link>
           ))}
+        </div>
+      </section>
+
+      <section id="in-person" className="scroll-mt-28 bg-gold text-black">
+        <div className={wrap}>
+          <h2 className={h2}>In-person computer training courses</h2>
+          <p className="mt-4 max-w-2xl text-lg">These courses are taught face to face in our classroom at May House, 1st Floor, Suite 1C, Kikuyu Town.</p>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {campus.map((c) => (
+              <Link key={c.name} href={c.href} className="reveal group flex flex-col rounded-2xl bg-white p-6 transition-colors hover:bg-black hover:text-white">
+                <span className="self-start rounded-full bg-black px-3 py-1 text-sm font-bold text-gold">In-person training</span>
+                <h3 className="mt-4 text-2xl font-black">{c.name}</h3>
+                <p className="my-3">{c.text}</p>
+                <p className="mt-auto flex justify-between border-t border-gold pt-3 font-black"><span>{c.fee}</span><span>{c.time}</span></p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${wrap} grid items-center gap-10 md:grid-cols-2`}>
+        <Image src="/images/computer-class-kikuyu.jpeg" alt="Learners practising on laptops during computer packages and design training" width={1280} height={590} sizes="(min-width: 768px) 50vw, 100vw" className="reveal rounded-3xl border-b-8 border-gold" />
+        <div className="reveal">
+          <h2 className={h2}>Why Morgan Technical Training</h2>
+          <p className="mt-5">Founded in 2023 by an industry expert, we bridge the gap between ambition and opportunity. Hundreds of students have taken our Applied Computing course.</p>
+          <p className="mt-4">You learn by doing, at a fee that is clear from the start.</p>
+          <Link href="/about-us/" className={`${button} mt-6`}>Our story</Link>
         </div>
       </section>
 
       <section className="border-y border-gold/40">
         <div className={wrap}>
-          <h2 className={h2}>In-person computer courses in Kikuyu</h2>
-          <ul className="mt-8 divide-y divide-gold/40">
-            {campus.map((c) => (
-              <li key={c.name} className="grid gap-2 py-6 md:grid-cols-[2fr_3fr_1fr] md:gap-8">
-                <h3 className="text-xl font-bold"><Link href={c.href}>{c.name}</Link></h3>
-                <p>{c.text}</p>
-                <p className="font-bold">{c.fee}<span className="block font-normal">{c.time}</span></p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className={`${wrap} grid gap-12 md:grid-cols-2`}>
-        <div>
-          <h2 className={h2}>What you need for online courses</h2>
-          <ul className="mt-6 list-disc space-y-2 pl-5 marker:text-gold">
-            {requirements.map((r) => <li key={r}>{r}</li>)}
-          </ul>
-        </div>
-        <div>
           <h2 className={h2}>Department of Linguistics</h2>
-          <p className="mt-6">Language classes in French, English, German and Arabic. Contact us for class details and fees.</p>
-          <Link href="/contact-us/" className={`${gold} mt-6`}>Enquire about languages</Link>
+          <p className="mt-4 max-w-2xl">Language classes to help you communicate with confidence in study, work and travel.</p>
+          <Link href="/linguistics/" className={`${button} mt-6`}>Explore the department</Link>
         </div>
       </section>
 
-      <section className="bg-black text-white">
-        <div className={wrap}>
-          <h2 className={h2}>Frequently asked questions</h2>
-          <div className="mt-8 max-w-3xl divide-y divide-gold/40">
-            {faqs.map(([q, a]) => (
-              <details key={q} className="py-4">
-                <summary className="cursor-pointer font-bold">{q}</summary>
-                <p className="mt-2">{a}</p>
-              </details>
-            ))}
-          </div>
-          <p className="mt-10">Call <a href="tel:+254726152560" className="text-gold">+254 726 152 560</a> or <a href="tel:+254702106527" className="text-gold">+254 702 106 527</a>, or visit May House, Suite 1C, Kikuyu Town.</p>
+      <Faqs items={faqs} />
+
+      <section className="bg-gold text-black">
+        <div className={`${wrap} text-center`}>
+          <h2 className={h2}>Ready to start your tech journey?</h2>
+          <p className="mt-4">Visit May House, Suite 1C, Kikuyu Town, or call +254 726 152 560.</p>
+          <Link href="/apply/" className="mt-6 inline-block rounded-full bg-black px-8 py-4 font-black text-white transition hover:-translate-y-1">Apply today</Link>
         </div>
       </section>
     </main>

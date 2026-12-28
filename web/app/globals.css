@@ -14,3 +14,31 @@ body {
   outline: 2px solid var(--color-gold);
   outline-offset: 3px;
 }
+
+@keyframes rise { from { opacity: 0; transform: translateY(2rem); } }
+@keyframes drift { to { transform: translate(-2rem, 2rem) scale(1.2); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.8s ease-out both; }
+  .drift { animation: drift 7s ease-in-out infinite alternate; }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee { animation: marquee 25s linear infinite; }
+  .marquee:hover { animation-play-state: paused; }
+}
+
+@keyframes zoom { from { transform: scale(1); } to { transform: scale(1.15); } }
+@media (prefers-reduced-motion: no-preference) {
+  .zoom { animation: zoom 10s ease-in-out infinite alternate; }
+}
+
+.grid-bg { background-image: linear-gradient(rgba(207,154,52,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(207,154,52,0.12) 1px, transparent 1px); background-size: 40px 40px; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cursor { animation: blink 1s steps(1) infinite; }
+}

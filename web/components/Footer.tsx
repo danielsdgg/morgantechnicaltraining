@@ -34,7 +34,8 @@ export default function Footer() {
             Open 8:00 am to 5:00 pm<br />
             <a href="tel:+254726152560" className={link}>+254 726 152 560</a><br />
             <a href="tel:+254702106527" className={link}>+254 702 106 527</a><br />
-            <a href="https://wa.me/254726152560" className={link}>WhatsApp us</a>
+            <a href="https://wa.me/254726152560" className={link}>WhatsApp us</a><br />
+            <a href="mailto:morgantechnical72@gmail.com" className={`${link} break-all`}>morgantechnical72@gmail.com</a>
           </address>
         </div>
         <Column title="Online courses" links={online.map((c) => [c.name, c.href])} />

@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About Morgan Technical Training | Computer College in Kikuyu",
-  description: "Founded in 2023 by Leonard Kuria, Morgan Technical Training offers computer and tech courses in Kikuyu Town and online across Kenya.",
+  description: "Founded in 2023 by an industry expert, Morgan Technical Training offers computer and tech courses in Kikuyu Town and online across Kenya.",
   alternates: { canonical: "/about-us/" },
 };
 
@@ -37,8 +37,7 @@ export default function About() {
       <section className={`${wrap} grid items-center gap-10 md:grid-cols-2`}>
         <div className="space-y-4">
           <h2 className={h2}>Our story</h2>
-          <p>Morgan Technical Training started in 2023. It was founded by Leonard Kuria, an industry expert, to equip students to thrive in the global tech landscape.</p>
-          <p>Daniel, a software developer, has worked with him to build the school’s digital presence and to train students.</p>
+          <p>Morgan Technical Training started in 2023. It was founded by an industry expert, to equip students to thrive in the global tech landscape. The training programs offered at Morgan Technical Training are designed to meet the needs of today&apos;s job market.</p>
           <p>Our Applied Computing course has been especially popular, with hundreds of students trained. It suits school leavers and anyone new to computers.</p>
         </div>
         <Image src="/images/computer-class-kikuyu.jpeg" alt="Students learning on laptops in a Morgan Technical Training classroom in Kikuyu" width={1280} height={590} sizes="(min-width: 768px) 50vw, 100vw" className="rounded-lg border-b-4 border-gold" />
